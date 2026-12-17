@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cagolfcartwholesale | Wholesale Golf Cart Inventory</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Cagolfcart<span>wholesale</span></div>
+      <nav>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/inventory">Inventory</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="/admin" style="opacity:0.7;">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Wholesale Golf Carts<br>Ready to Ship</h1>
+      <p>Browse our current inventory of new and refurbished golf carts. Quality units for dealers, resorts, and bulk buyers.</p>
+      <a href="/inventory" class="btn">View Inventory</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Featured Inventory</h2>
+      <p class="subtitle">Current available units — updated in real time</p>
+      <div class="grid" id="featuredGrid">
+        <p style="grid-column:1/-1; text-align:center;">Loading inventory...</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: white;">
+    <div class="container" style="text-align: center;">
+      <h2>Why Buy Wholesale From Us?</h2>
+      <div class="grid" style="margin-top: 2rem; text-align: left;">
+        <div>
+          <h3>Quality Inventory</h3>
+          <p>Hand-selected new and refurbished carts from top brands — Club Car, E-Z-GO, Yamaha.</p>
+        </div>
+        <div>
+          <h3>Competitive Pricing</h3>
+          <p>True wholesale rates for dealers and bulk buyers. Volume discounts available.</p>
+        </div>
+        <div>
+          <h3>Ready to Ship</h3>
+          <p>Units are inspected and prepared. We can arrange transport or you can pick up.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <div>
+        <h4>Cagolfcartwholesale</h4>
+        <p>Wholesale golf carts for dealers, resorts, and commercial buyers.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="/inventory">View Inventory</a></p>
+        <p><a href="/">Home</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: sales@cagolfcartwholesale.com</p>
+        <p>Phone: (555) 123-4567</p>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 Cagolfcartwholesale. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    async function loadFeatured() {
+      const res = await fetch('/api/inventory');
+      const items = await res.json();
+      const grid = document.getElementById('featuredGrid');
+      if (items.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1; text-align:center;">No inventory available right now. Check back soon.</p>';
+        return;
+      }
+      grid.innerHTML = items.slice(0, 6).map(item => `
+        <a href="/product/${item.id}" style="text-decoration:none; color:inherit;">
+          <div class="card">
+            <div class="card-img" style="background:url('${item.image_url || '/static/images/onward.jpg'}') center/cover no-repeat;"></div>
+            <div class="card-body">
+              <h3>${item.model_name}</h3>
+              <div class="card-meta">${item.brand || ''} · ${item.year || ''} · ${item.type || ''}</div>
+              <p>${(item.description || '').substring(0, 100)}${item.description && item.description.length > 100 ? '...' : ''}</p>
+              <div class="card-price">${item.price || 'Call for Quote'}</div>
+              <span class="badge badge-${(item.status || 'available').toLowerCase()}">${item.status || 'Available'}</span>
+            </div>
+          </div>
+        </a>
+      `).join('');
+    }
+    loadFeatured();
+  </script>
+</body>
+</html>

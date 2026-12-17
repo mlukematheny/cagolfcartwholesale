@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product | Cagolfcartwholesale</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Cagolfcart<span>wholesale</span></div>
+      <nav>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/inventory">Inventory</a></li>
+          <li><a href="/#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <p style="margin-bottom:1rem;"><a href="/inventory" style="color:var(--primary);">&larr; Back to Inventory</a></p>
+      <div class="product-layout" id="productContent">
+        <p>Loading product...</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div>
+        <h4>Cagolfcartwholesale</h4>
+        <p>Wholesale golf carts for dealers, resorts, and commercial buyers.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <p><a href="/inventory">View Inventory</a></p>
+        <p><a href="/">Home</a></p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: sales@cagolfcartwholesale.com</p>
+        <p>Phone: (555) 123-4567</p>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2026 Cagolfcartwholesale. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const itemId = '{{ item_id }}';
+    async function loadProduct() {
+      const res = await fetch(`/api/inventory/${itemId}`);
+      if (!res.ok) {
+        document.getElementById('productContent').innerHTML = '<p>Product not found.</p>';
+        return;
+      }
+      const item = await res.json();
+      document.title = `${item.model_name} | Cagolfcartwholesale`;
+      document.getElementById('productContent').innerHTML = `
+        <div class="product-gallery" style="background:url('${item.image_url || '/static/images/onward.jpg'}') center/cover no-repeat;"></div>
+        <div>
+          <h1>${item.model_name}</h1>
+          <div class="card-meta" style="font-size:1.1rem; margin:0.5rem 0 1rem;">${item.brand || ''} · ${item.year || ''} · ${item.type || ''}</div>
+          <div class="card-price" style="font-size:1.5rem;">${item.price || 'Call for Quote'}</div>
+          <span class="badge badge-${(item.status || 'available').toLowerCase()}">${item.status || 'Available'} · Quantity: ${item.quantity || 1}</span>
+
+          <table class="specs-table">
+            <tr><th>Brand</th><td>${item.brand || '—'}</td></tr>
+            <tr><th>Year</th><td>${item.year || '—'}</td></tr>
+            <tr><th>Type</th><td>${item.type || '—'}</td></tr>
+            <tr><th>Seating</th><td>${item.seating || '—'}</td></tr>
+            <tr><th>Power Source</th><td>${item.power_source || '—'}</td></tr>
+            <tr><th>Voltage / Engine</th><td>${item.voltage_engine || '—'}</td></tr>
+            <tr><th>Color</th><td>${item.color || '—'}</td></tr>
+            <tr><th>Condition</th><td>${item.condition || '—'}</td></tr>
+          </table>
+
+          ${item.key_features ? `<h3>Key Features</h3><p>${item.key_features}</p>` : ''}
+          ${item.description ? `<h3 style="margin-top:1.5rem;">Description</h3><p>${item.description}</p>` : ''}
+
+          <a href="mailto:sales@cagolfcartwholesale.com?subject=Inquiry: ${encodeURIComponent(item.model_name)}" class="btn" style="margin-top:1.5rem;">Request Quote</a>
+        </div>
+      `;
+    }
+    loadProduct();
+  </script>
+</body>
+</html>
